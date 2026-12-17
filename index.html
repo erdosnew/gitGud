@@ -132,7 +132,35 @@ Places I've been to...<p>
 <div id="pad">
 	<h2>Note</h2>
 	<textarea id="note"><?php echo $note_content ?></textarea>
-	<script>
+<head>
+    <meta charset="UTF-8">
+    <title>Store Input Text</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        label, button {
+            display: block;
+            margin: 10px 0;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Enter Some Text</h1>
+<label for="userInput">Type something:</label>
+<input type="text" id="userInput" placeholder="Enter text here">
+<button onclick="storeText()">Store Text</button>
+
+<div id="output"></div>
+
+<script>
 function storeText() {
     var inputElement = document.getElementById('userInput');
     var textValue = inputElement.value;

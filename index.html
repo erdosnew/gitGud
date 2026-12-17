@@ -169,7 +169,19 @@ function storeText() {
     outputElement.textContent = 'Stored text: ' + textValue;
 }
 </script>
+	
+<input id="name" type="text" placeholder="Enter your name">
+<script>
+  const nameInput = document.getElementById("name");
 
+  // Restore the saved value when the page opens
+  nameInput.value = localStorage.getItem("name") || "";
+
+  // Save whenever the input changes
+  nameInput.addEventListener("input", () => {
+    localStorage.setItem("name", nameInput.value);
+  });
+</script>
 </div>
       	<script src="http://code.jquery.com/jquery-1.8.1.min.js"></script>
      	<script src="assets/js/script.js"></script>

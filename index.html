@@ -132,9 +132,11 @@ Places I've been to...<p>
 <div id="pad">
 	<h2>Note</h2>
 	<textarea id="note"><?php echo $note_content ?></textarea>
+</div>
+
 <head>
     <meta charset="UTF-8">
-    <title>Store Input Text</title>
+    <title>Store Input Text to a File</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -148,6 +150,7 @@ Places I've been to...<p>
             margin-top: 20px;
             padding: 10px;
             border: 1px solid #ccc;
+            min-height: 30px;
         }
     </style>
 </head>
@@ -156,7 +159,8 @@ Places I've been to...<p>
 <h1>Enter Some Text</h1>
 <label for="userInput">Type something:</label>
 <input type="text" id="userInput" placeholder="Enter text here">
-<button onclick="storeText()">Store Text</button>
+<button onclick="storeText()">Display Text</button>
+<button onclick="downloadFile()">Save to File</button>
 
 <div id="output"></div>
 
@@ -164,26 +168,26 @@ Places I've been to...<p>
 function storeText() {
     var inputElement = document.getElementById('userInput');
     var textValue = inputElement.value;
-    
     var outputElement = document.getElementById('output');
     outputElement.textContent = 'Stored text: ' + textValue;
 }
-</script>
-	
-<input id="name" type="text" placeholder="Enter your name">
-<script>
-  const nameInput = document.getElementById("name");
 
-  // Restore the saved value when the page opens
-  nameInput.value = localStorage.getItem("name") || "";
-
-  // Save whenever the input changes
-  nameInput.addEventListener("input", () => {
-    localStorage.setItem("name", nameInput.value);
-  });
+function downloadFile() {
+    // Get the entered text
+    var textValue = document.getElementById('userInput').value;
+    // Create a Blob from the text
+    var blob = new Blob([textValue], { type: 'text/plain' });
+    // Generate a download link
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'user_input.txt';
+    // Programmatically click the link to trigger download
+    link.click();
+    // Clean up the URL object
+    URL.revokeObjectURL(link.href);
+}
 </script>
-</div>
-      	<script src="http://code.jquery.com/jquery-1.8.1.min.js"></script>
+	<script src="http://code.jquery.com/jquery-1.8.1.min.js"></script>
      	<script src="assets/js/script.js"></script>
 
 

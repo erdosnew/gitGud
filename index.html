@@ -132,6 +132,16 @@ Places I've been to...<p>
 <div id="pad">
 	<h2>Note</h2>
 	<textarea id="note"><?php echo $note_content ?></textarea>
+	<script>
+function storeText() {
+    var inputElement = document.getElementById('userInput');
+    var textValue = inputElement.value;
+    
+    var outputElement = document.getElementById('output');
+    outputElement.textContent = 'Stored text: ' + textValue;
+}
+</script>
+
 </div>
       	<script src="http://code.jquery.com/jquery-1.8.1.min.js"></script>
      	<script src="assets/js/script.js"></script>
